@@ -1,6 +1,20 @@
 import { Link } from "react-router"
 import logo from "../assets/logo.svg"
 
+const navLinks = [
+  {
+    label: 'Home',
+    path: "/"
+  },
+  {
+    label: 'About',
+    path: "/about"
+  },
+  {
+    label: 'Blog',
+    path: "/blog"
+  }
+];
 
 export default function AppHeader() {
   return (
@@ -10,6 +24,11 @@ export default function AppHeader() {
         <img src={logo} alt="Logo di GameVault" width={100} height={100}/>
         <span>GameVault</span>
         </Link>
+      </div>
+      <div>
+        <ul>
+          
+        </ul>
       </div>
     </header>
   )
