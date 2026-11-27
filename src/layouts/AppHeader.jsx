@@ -1,5 +1,16 @@
+import { Link } from "react-router"
+import logo from "../assets/logo.svg"
+
+
 export default function AppHeader() {
   return (
-    <div>AppHeader</div>
+    <header className="container-fluid bg-custom py-1">
+      <div className="d-flex justify-content-between px-4 mb-4">
+        <Link to="/" className="d-flex align-items-center text-decoration-none text-white fs-3 fw-bold">
+        <img src={logo} alt="Logo di GameVault" width={100} height={100}/>
+        <span>GameVault</span>
+        </Link>
+      </div>
+    </header>
   )
 }
