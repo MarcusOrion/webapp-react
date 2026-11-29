@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import HomePage from "./pages/HomePage";
 import AboutUs from "./pages/AboutUs";
-import BlogPage from "./pages/BlogPage";
+import VaultPage from "./pages/VaultPage";
 import AppLayout from "./layouts/AppLayout";
 import NotFound from "./pages/NotFound";
 
@@ -12,7 +12,7 @@ function App() {
        <Route element={<AppLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutUs />} />
-        <Route path="/blog" element={<BlogPage />}/>
+        <Route path="/vault" element={<VaultPage />}/>
         <Route path="*" element={<NotFound />}/>
        </Route>
       </Routes>

@@ -11,8 +11,8 @@ const navLinks = [
     path: "/about"
   },
   {
-    label: 'Blog',
-    path: "/blog"
+    label: 'Vault',
+    path: "/vault"
   }
 ];
 
