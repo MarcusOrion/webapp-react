@@ -1,4 +1,4 @@
-import { Link } from "react-router"
+import { Link, NavLink } from "react-router"
 import logo from "../assets/logo.svg"
 
 const navLinks = [
@@ -18,9 +18,9 @@ const navLinks = [
 
 export default function AppHeader() {
   return (
-    <header className="container-fluid bg-header py-6">
+    <header className="d-flex justify-content-between align-items-center px-4 py-2 mb-4 bg-header">
       {/* Logo */}
-      <div className="d-flex justify-content-between px-4 mb-4">
+      <div className="d-flex justify-content-between">
         <Link to="/" className="d-flex align-items-center text-decoration-none text-white fs-3 fw-bold">
         <img src={logo} alt="Logo di GameVault" width={100} height={100}/>
         <span>GameVault</span>
@@ -28,16 +28,12 @@ export default function AppHeader() {
       </div>
       {/* Menu di navigazione */}
       <div>
-        <ul>
-          <li>
-            <Link to="/">Home</Link>
+        <ul className="d-flex gap-3 list-unstyled mb-0 gap-2">
+      {navLinks.map((item) => (
+          <li key={item.path}>
+            <NavLink className="text-white text-decoration-none" to={item.path}>{item.label}</NavLink>
           </li>
-          <li>
-            <Link to="/about">About</Link>
-          </li>
-          <li>
-            <Link to="/blog">Blog</Link>
-          </li>
+      ))}
         </ul>
       </div>
     </header>
