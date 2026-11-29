@@ -4,9 +4,9 @@ import AppFooter from "./AppFooter";
 
 export default function AppLayout() {
   return (
-    <div>
+    <div className="d-flex flex-column min-vh-100">
         <AppHeader />
-        <main>
+        <main className="flex-grow-1">
             <Outlet />
         </main>
         <AppFooter />

@@ -18,7 +18,7 @@ const navLinks = [
 
 export default function AppHeader() {
   return (
-    <header className="container-fluid bg-custom py-1">
+    <header className="container-fluid bg-header py-1">
       <div className="d-flex justify-content-between px-4 mb-4">
         <Link to="/" className="d-flex align-items-center text-decoration-none text-white fs-3 fw-bold">
         <img src={logo} alt="Logo di GameVault" width={100} height={100}/>
