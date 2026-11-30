@@ -1,0 +1,46 @@
+import { useParams} from "react-router";
+import { useState } from 'react';
+import { useEffect } from "react";
+import { Loader } from "lucide-react";
+import { Alert } from "../ui/Alert";
+
+export default function SingleGamePage() {
+    const {id} = useParams()
+    const [game, setGame] = useState(null)
+    const [isLoading, setisLoading] = useState(false)
+    const [error, setError] = useState('')
+    // Permette di prendere i dati dall'API
+        useEffect(() => {
+            async function fetchGame() {
+                try {
+                    setisLoading(true)
+                    const response = await fetch(`http://localhost:3000/videogames/${id}`)
+                    const data = await response.json()
+                    if (!response.ok) {
+                        throw new Error('Error fetching data, please try later')
+                    }
+                    setGame(data)
+                } catch(e) {
+                    setError(e.mesage)
+                } finally {
+                    setisLoading(false)
+                }
+            }
+            fetchGame()
+        }, [id])
+  return (
+    <section className="container"> 
+    {isLoading && <Loader />}
+    {error !== '' && <Alert type="danger">{error}</Alert>}
+    {game !== null && (
+        <>
+        <h1 className="text-center text-white text-bold text-uppercase fw-800 fs-1">{game.title}</h1>
+        <div>
+            <span className="badge text-bg-info text-uppercase">{game.category.name}</span>
+        </div>
+        <span>{game.rating}</span>
+        </>
+    )}
+    </section>
+  )
+}

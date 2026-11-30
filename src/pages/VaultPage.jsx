@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router";
 import { useEffect } from "react"
 import { useState } from "react"
 export default function VaultPage() {
@@ -7,14 +9,31 @@ export default function VaultPage() {
     async function fetchGames() {
       const response = await fetch('http://localhost:3000/videogames');
       const data = await response.json()
-      console.loog(data)
+      setVideogame(data)
     }
     fetchGames()
   }, [])
   return (
     <section className="container">
-      <h1>Questo è il tuo Vault di videogiochi</h1>
-      <p>Lorem Ipsum eccetera eccetera</p>
+      <h1 className="text-center text-white text-bold text-uppercase fw-800 fs-1">Questo è il tuo Vault di videogiochi</h1>
+      <p className="text-center text-white fw-bold">Lorem Ipsum eccetera eccetera</p>
+      
+      <div className="row row-cols-2 g-4 mb-5">
+      {videogame.map(game => (
+        <div className="col" key={game.id}>
+          <div className="card h-100">
+            <div className="card-body">
+              <h3 className="h5">{game.title}</h3>
+            </div>
+            <div className="card-footer">
+              <Link to={`/vault/${game.id}`}>Read more
+              <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      ))}
+      </div>
     </section>
   )
 }

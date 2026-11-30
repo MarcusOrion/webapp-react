@@ -29,6 +29,19 @@ background: linear-gradient(
 
     -webkit-text-fill-color: transparent;
 }
+h1 {
+      margin-top: 5px;
+    background: linear-gradient(
+        135deg,
+        #ff2a85 0%, 
+        #c084fc 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;  
+}
 .vault-button { 
     background: linear-gradient(
         135deg,
