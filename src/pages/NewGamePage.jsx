@@ -14,6 +14,7 @@ export default function NewGamePage() {
             const response = await fetch('http://localhost:3000/categories')
             const data = await response.json()
             setCategories(data)
+            setFields(actual => ({...actual, categoryId: data[0].id})
         }
         fetchCategories()
     }, [])
@@ -53,11 +54,11 @@ export default function NewGamePage() {
                 {/* CATEGORYID */}
                 <div className="mb-3">
                     <label htmlFor="category" className="form-label text-white">Post category</label>
-                    <select id="category" className="form-select">
-                        {categories.map()}
-                        <option value="1">Opzione 1</option>
-                        <option value="2">Opzione 2</option>
-                        <option value="3">Opzione 3</option>
+                    <select id="category" className="form-select" value={fields.categoryId} onChange={e => setFields(actual => ({...actual, categoryId: Number(e.target. value)}))}>
+                        {categories.map(cat => (
+                            <option key={cat.id} value={cat.id}>{cat.name}</option>
+
+                        ))}
                     </select>
                 </div>
             </form>
