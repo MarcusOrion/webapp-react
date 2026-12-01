@@ -13,6 +13,10 @@ const navLinks = [
   {
     label: 'Vault',
     path: "/vault"
+  },
+  {
+    label: "New Game",
+    path: "/new-game"
   }
 ];
 

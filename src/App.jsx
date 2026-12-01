@@ -5,6 +5,7 @@ import VaultPage from "./pages/VaultPage";
 import AppLayout from "./layouts/AppLayout";
 import NotFound from "./pages/NotFound";
 import SingleGamePage from "./pages/SingleGamePage";
+import NewGamePage from "./pages/NewGamePage";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/about" element={<AboutUs />} />
         <Route path="/vault" element={<VaultPage />}/>
         <Route path="/vault/:id" element={<SingleGamePage />}/>
+        <Route path="new-game" element={<NewGamePage />}/>
         <Route path="*" element={<NotFound />}/>
        </Route>
       </Routes>
