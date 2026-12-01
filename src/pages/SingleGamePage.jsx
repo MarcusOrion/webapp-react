@@ -2,7 +2,7 @@ import { useParams} from "react-router";
 import { useState } from 'react';
 import { useEffect } from "react";
 import { Loader } from "lucide-react";
-import { Alert } from "../ui/Alert";
+import Alert from "../ui/Alert";
 
 export default function SingleGamePage() {
     const {id} = useParams()
@@ -38,7 +38,14 @@ export default function SingleGamePage() {
         <div>
             <span className="badge text-bg-info text-uppercase">{game.category.name}</span>
         </div>
-        <span>{game.rating}</span>
+        <div className="card game-card">
+            <div className="card-body">
+                <div className="card-title h3 text-center text-white">Sinossi & Dettagli</div>
+                <div className="card-text">
+        <p className="text-center text-white fw-bold mt-4">{game.description}</p>
+        </div>
+        </div>
+        </div>
         </>
     )}
     </section>
