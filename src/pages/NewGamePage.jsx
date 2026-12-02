@@ -14,15 +14,18 @@ export default function NewGamePage() {
             const response = await fetch('http://localhost:3000/categories')
             const data = await response.json()
             setCategories(data)
-            setFields(actual => ({...actual, categoryId: data[0].id})
+            setFields(actual => ({ ...actual, categoryId: data[0].id }))
         }
         fetchCategories()
     }, [])
-
+    // Impedisce di ricaricare la pagina quando viene inviata la form
+    function handleSubmit(e) {
+        e.preventDefault()
+    }
     return (
         <section className="container">
             <h1>Add a new game</h1>
-            <form>
+            <form onSubmit={handleSubmit}>
                 {/* TITLE */}
                 <div className="mb-3">
                     <label htmlFor="title" className="form-label text-white">
@@ -61,6 +64,8 @@ export default function NewGamePage() {
                         ))}
                     </select>
                 </div>
+                {/* SUBMIT BUTTON */}
+                <button type="submit" className="btn btn-primary">Add Game</button>
             </form>
         </section>
     )
