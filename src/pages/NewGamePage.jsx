@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
 import { useState } from 'react'
+import { useNavigate } from 'react-router'
 
 export default function NewGamePage() {
+   const navigate = useNavigate()
     const [fields, setFields] = useState({
         title: '',
         description: '',
@@ -19,8 +21,19 @@ export default function NewGamePage() {
         fetchCategories()
     }, [])
     // Impedisce di ricaricare la pagina quando viene inviata la form
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault()
+
+        // fetch POST
+        const response = await fetch('http://localhost:3000/videogames', {
+            method: 'POST',
+            body: JSON.stringify(fields),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+        const data = await response.json()
+        navigate(`/vault/${data.id}`)
     }
     return (
         <section className="container">
@@ -55,7 +68,7 @@ export default function NewGamePage() {
                 {/* RATING */}
 
                 {/* CATEGORYID */}
-                <div className="mb-3">
+                <div className="mb-4">
                     <label htmlFor="category" className="form-label text-white">Post category</label>
                     <select id="category" className="form-select" value={fields.categoryId} onChange={e => setFields(actual => ({...actual, categoryId: Number(e.target. value)}))}>
                         {categories.map(cat => (
