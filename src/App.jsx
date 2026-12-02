@@ -11,17 +11,17 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-       <Route element={<AppLayout />}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutUs />} />
-        <Route path="/vault" element={<VaultPage />}/>
-        <Route path="/vault/:id" element={<SingleGamePage />}/>
-        <Route path="new-game" element={<NewGamePage />}/>
-        <Route path="*" element={<NotFound />}/>
-       </Route>
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutUs />} />
+          <Route path="/vault" element={<VaultPage />} />
+          <Route path="/vault/:id" element={<SingleGamePage />} />
+          <Route path="new-game" element={<NewGamePage />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
       </Routes>
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;

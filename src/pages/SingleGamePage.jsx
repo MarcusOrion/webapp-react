@@ -1,53 +1,63 @@
-import { useParams} from "react-router";
-import { useState } from 'react';
+import { useParams } from "react-router";
+import { useState } from "react";
 import { useEffect } from "react";
 import { Loader } from "lucide-react";
 import Alert from "../ui/Alert";
+import DeletePost from "../components/features/DeletePost";
 
 export default function SingleGamePage() {
-    const {id} = useParams()
-    const [game, setGame] = useState(null)
-    const [isLoading, setisLoading] = useState(false)
-    const [error, setError] = useState('')
-    // Permette di prendere i dati dall'API
-        useEffect(() => {
-            async function fetchGame() {
-                try {
-                    setisLoading(true)
-                    const response = await fetch(`http://localhost:3000/videogames/${id}`)
-                    const data = await response.json()
-                    if (!response.ok) {
-                        throw new Error('Error fetching data, please try later')
-                    }
-                    setGame(data)
-                } catch(e) {
-                    setError(e.mesage)
-                } finally {
-                    setisLoading(false)
-                }
-            }
-            fetchGame()
-        }, [id])
+  const { id } = useParams();
+  const [game, setGame] = useState(null);
+  const [isLoading, setisLoading] = useState(false);
+  const [error, setError] = useState("");
+  // Permette di prendere i dati dall'API
+  useEffect(() => {
+    async function fetchGame() {
+      try {
+        setisLoading(true);
+        const response = await fetch(`http://localhost:3000/videogames/${id}`);
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error("Error fetching data, please try later");
+        }
+        setGame(data);
+      } catch (e) {
+        setError(e.mesage);
+      } finally {
+        setisLoading(false);
+      }
+    }
+    fetchGame();
+  }, [id]);
   return (
-    <section className="container"> 
-    {isLoading && <Loader />}
-    {error !== '' && <Alert type="danger">{error}</Alert>}
-    {game !== null && (
+    <section className="container">
+      {isLoading && <Loader />}
+      {error !== "" && <Alert type="danger">{error}</Alert>}
+      {game !== null && (
         <>
-        <h1 className="text-center text-white text-bold text-uppercase fw-800 fs-1">{game.title}</h1>
-        <div>
-            <span className="badge text-bg-info text-uppercase">{game.category.name}</span>
-        </div>
-        <div className="card game-card">
+          <h1 className="text-center text-white text-bold text-uppercase fw-800 fs-1">
+            {game.title}
+          </h1>
+          <div>
+            <span className="badge text-bg-info text-uppercase">
+              {game.category.name}
+            </span>
+          </div>
+          <div className="card game-card">
             <div className="card-body">
-                <div className="card-title h3 text-center text-white">Sinossi & Dettagli</div>
-                <div className="card-text">
-        <p className="text-center text-white fw-bold mt-4">{game.description}</p>
-        </div>
-        </div>
-        </div>
+              <div className="card-title h3 text-center text-white">
+                Sinossi & Dettagli
+              </div>
+              <DeletePost id={id} />
+              <div className="card-text">
+                <p className="text-center text-white fw-bold mt-4">
+                  {game.description}
+                </p>
+              </div>
+            </div>
+          </div>
         </>
-    )}
+      )}
     </section>
-  )
+  );
 }
