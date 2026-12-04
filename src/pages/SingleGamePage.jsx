@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { useState } from "react";
 import { useEffect } from "react";
 import { Loader } from "lucide-react";
@@ -48,6 +48,12 @@ export default function SingleGamePage() {
               <div className="card-title h3 text-center text-white">
                 Sinossi & Dettagli
               </div>
+              <Link
+                to={`/update-game/${id}`}
+                className="btn btn-warning btn-sm"
+              >
+                Update game
+              </Link>
               <DeletePost id={id} />
               <div className="card-text">
                 <p className="text-center text-white fw-bold mt-4">
