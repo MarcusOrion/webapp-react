@@ -37,10 +37,13 @@ export default function PostForm(updateId) {
   // Impedisce di ricaricare la pagina quando viene inviata la form
   async function handleSubmit(e) {
     e.preventDefault();
-
-    // fetch POST
-    const response = await fetch("http://localhost:3000/videogames", {
-      method: "POST",
+    // Permette di rendere dinamici l'url per la fetch e il method da scegliere (tra PATCH e POST)
+    const callUrl = updateId
+      ? `http://localhost:3000/videogames/${updateId}`
+      : "http://localhost:3000/videogames";
+    const method = updateId ? "PATCH" : "POST";
+    const response = await fetch(callUrl, {
+      method,
       body: JSON.stringify(fields),
       headers: {
         "Content-Type": "application/json",
