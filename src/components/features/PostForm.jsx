@@ -2,13 +2,14 @@ import { useEffect } from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
-export default function PostForm(updateId) {
+export default function PostForm({ updateId }) {
   const navigate = useNavigate();
   const [fields, setFields] = useState({
     title: "",
     description: "",
     rating: 0,
     categoryId: 0,
+    image: null,
   });
   const [categories, setCategories] = useState([]);
   useEffect(() => {
@@ -51,7 +52,9 @@ export default function PostForm(updateId) {
     });
     const data = await response.json();
     if (!response.ok) {
-      throw new Error(data.message || `Errore ${response.status}`);
+      throw new Error(
+        data.error || data.message || `Errore ${response.status}`,
+      );
     }
     navigate(`/vault/${data.id}`);
   }
@@ -114,6 +117,21 @@ export default function PostForm(updateId) {
             </option>
           ))}
         </select>
+      </div>
+      {/* IMAGE */}
+      <div className="mb-4">
+        <label htmlFor="image" className="form-label">
+          Post image
+        </label>
+        <input
+          type="file"
+          id="image"
+          className="form-control"
+          accept="image/*"
+          onChange={(e) =>
+            setFields((actual) => ({ ...actual, image: e.target.files[0] }))
+          }
+        />
       </div>
       {/* SUBMIT BUTTON */}
       <button type="submit" className="btn btn-primary">
