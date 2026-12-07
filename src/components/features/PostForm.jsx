@@ -43,6 +43,14 @@ export default function PostForm({ updateId }) {
       ? `http://localhost:3000/videogames/${updateId}`
       : "http://localhost:3000/videogames";
     const method = updateId ? "PATCH" : "POST";
+    const formData = new FormData();
+    // Iterazione su fields
+    for (const key in fields) {
+      if (fields[key] !== null) {
+        formData.append(key, fields[key]);
+      }
+    }
+    // Fetch
     const response = await fetch(callUrl, {
       method,
       body: JSON.stringify(fields),
