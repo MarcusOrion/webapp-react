@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { useEffect } from "react";
 import { useState } from "react";
+import placeholder from "../assets/no-image.jpg";
 export default function VaultPage() {
   const [videogame, setVideogame] = useState([]);
   // Fetch dei videogiochi nel vault
@@ -29,6 +30,15 @@ export default function VaultPage() {
         {videogame.map((game) => (
           <div className="col" key={game.id}>
             <div className="card h-100">
+              <img
+                className="card-img-top"
+                src={
+                  game.image
+                    ? "http://localhost:3000/" + game.image
+                    : placeholder
+                }
+                alt={game.title}
+              />
               <div className="card-body">
                 <h3 className="h5">{game.title}</h3>
               </div>
