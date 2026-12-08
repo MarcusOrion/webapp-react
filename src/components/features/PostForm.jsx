@@ -152,7 +152,7 @@ export default function PostForm({ updateId }) {
       </div>
       {/* SUBMIT BUTTON */}
       <button type="submit" className="btn btn-primary">
-        Add Game
+        {updateId ? "Update" : "Add"} Game
       </button>
     </form>
   );
