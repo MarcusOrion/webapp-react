@@ -12,8 +12,9 @@ export default function PostForm({ updateId }) {
     image: null,
   });
   const [categories, setCategories] = useState([]);
+  const [actualImage, setActualImage] = useState(null);
   useEffect(() => {
-    async function fetchCategories() {
+    async function fetchData() {
       const response = await fetch("http://localhost:3000/categories");
       const data = await response.json();
       setCategories(data);
@@ -28,11 +29,12 @@ export default function PostForm({ updateId }) {
           rating: data.rating,
           categoryId: data.category.id,
         });
+        setActualImage(data.image);
       } else {
         setFields((actual) => ({ ...actual, categoryId: data[0].id }));
       }
     }
-    fetchCategories();
+    fetchData();
   }, [updateId]);
 
   // Impedisce di ricaricare la pagina quando viene inviata la form
@@ -43,6 +45,7 @@ export default function PostForm({ updateId }) {
       ? `http://localhost:3000/videogames/${updateId}`
       : "http://localhost:3000/videogames";
     const method = updateId ? "PATCH" : "POST";
+    // Variabile di tipo form-data
     const formData = new FormData();
     // Iterazione su fields
     for (const key in fields) {
@@ -128,15 +131,24 @@ export default function PostForm({ updateId }) {
         <label htmlFor="image" className="form-label">
           Post image
         </label>
-        <input
-          type="file"
-          id="image"
-          className="form-control"
-          accept="image/*"
-          onChange={(e) =>
-            setFields((actual) => ({ ...actual, image: e.target.files[0] }))
-          }
-        />
+        <div className="d-flex gap-4 align-items-center">
+          {updateId && actualImage && (
+            <img
+              src={"http://localhost:3000/" + actualImage}
+              alt={fields.title}
+              width={150}
+            />
+          )}
+          <input
+            type="file"
+            id="image"
+            className="form-control"
+            accept="image/*"
+            onChange={(e) =>
+              setFields((actual) => ({ ...actual, image: e.target.files[0] }))
+            }
+          />
+        </div>
       </div>
       {/* SUBMIT BUTTON */}
       <button type="submit" className="btn btn-primary">
