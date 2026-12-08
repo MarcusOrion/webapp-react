@@ -53,10 +53,7 @@ export default function PostForm({ updateId }) {
     // Fetch
     const response = await fetch(callUrl, {
       method,
-      body: JSON.stringify(fields),
-      headers: {
-        "Content-Type": "application/json",
-      },
+      body: formData,
     });
     const data = await response.json();
     if (!response.ok) {

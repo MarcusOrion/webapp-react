@@ -55,6 +55,13 @@ export default function SingleGamePage() {
                 Update game
               </Link>
               <DeletePost id={id} />
+              {game.image && (
+                <img
+                  className="img-fluid mb-3"
+                  src={"http://localhost:3000/" + game.image}
+                  alt={game.title}
+                />
+              )}
               <div className="card-text">
                 <p className="text-center text-white fw-bold mt-4">
                   {game.description}
