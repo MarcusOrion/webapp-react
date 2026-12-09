@@ -1,11 +1,11 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import 'bootstrap/dist/css/bootstrap.min.css'
-import './index.css'
-import App from './App.jsx'
-import { Auth0Provider } from '@auth0/auth0-react'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./index.css";
+import App from "./App.jsx";
+import { Auth0Provider } from "@auth0/auth0-react";
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Auth0Provider
       domain={import.meta.env.VITE_AUTH_DOMAIN}
@@ -20,4 +20,4 @@ createRoot(document.getElementById('root')).render(
       <App />
     </Auth0Provider>
   </StrictMode>,
-)
+);
