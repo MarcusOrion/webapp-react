@@ -1,9 +1,11 @@
+import { useAuth0 } from "@auth0/auth0-react";
 import { useEffect } from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
 export default function PostForm({ updateId }) {
   const navigate = useNavigate();
+  const { isLoading, isAuthenticated } = useAuth0();
   const [fields, setFields] = useState({
     title: "",
     description: "",
@@ -36,7 +38,12 @@ export default function PostForm({ updateId }) {
     }
     fetchData();
   }, [updateId]);
-
+  useEffect(() => {
+    // Protezione delle rotte frontend
+    if (!isLoading && !isAuthenticated) {
+      navigate("/404");
+    }
+  }, [isAuthenticated, isLoading, navigate]);
   // Impedisce di ricaricare la pagina quando viene inviata la form
   async function handleSubmit(e) {
     e.preventDefault();
