@@ -6,23 +6,27 @@ const navLinks = [
   {
     label: "Home",
     path: "/",
+    auth: false, // Visibile a tutti
   },
   {
     label: "About",
     path: "/about",
+    auth: false, // Visibile a tutti
   },
   {
     label: "Vault",
     path: "/vault",
+    auth: false, // Visibile a tutti
   },
   {
     label: "New Game",
     path: "/new-game",
+    auth: true, // Visibile solo a chi è loggato
   },
 ];
 
 export default function AppHeader() {
-  const { logout } = useAuth0();
+  const { isAuthenticated, logout } = useAuth0();
   return (
     <header className="d-flex justify-content-between align-items-center px-4 py-2 mb-4 bg-header">
       {/* Logo */}
@@ -38,21 +42,28 @@ export default function AppHeader() {
       {/* Menu di navigazione */}
       <div>
         <ul className="d-flex gap-3 list-unstyled mb-0 gap-2 align-items-center">
-          {navLinks.map((item) => (
-            <li key={item.path}>
-              <NavLink
-                className="text-white text-decoration-none"
-                to={item.path}
-              >
-                {item.label}
-              </NavLink>
+          {navLinks.map(
+            (item) =>
+              (!item.auth ||
+                isAuthenticated) /* conditional rendering se si è loggati o no */ && (
+                <li key={item.path}>
+                  <NavLink
+                    className="text-white text-decoration-none"
+                    to={item.path}
+                  >
+                    {item.label}
+                  </NavLink>
+                </li>
+              ),
+          )}
+
+          {isAuthenticated && (
+            <li>
+              <button className="btn btn-dark btn-sm" onClick={logout}>
+                Logout
+              </button>
             </li>
-          ))}
-          <li>
-            <button className="btn btn-dark btn-sm" onClick={logout}>
-              Logout
-            </button>
-          </li>
+          )}
         </ul>
       </div>
     </header>
