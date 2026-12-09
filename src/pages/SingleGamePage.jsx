@@ -4,10 +4,12 @@ import { useEffect } from "react";
 import { Loader } from "lucide-react";
 import Alert from "../ui/Alert";
 import DeletePost from "../components/features/DeletePost";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function SingleGamePage() {
   const { id } = useParams();
   const [game, setGame] = useState(null);
+  const { isAuthenticated } = useAuth0();
   const [isLoading, setisLoading] = useState(false);
   const [error, setError] = useState("");
   // Permette di prendere i dati dall'API
@@ -48,13 +50,17 @@ export default function SingleGamePage() {
               <div className="card-title h3 text-center text-white">
                 Sinossi & Dettagli
               </div>
-              <Link
-                to={`/update-game/${id}`}
-                className="btn btn-warning btn-sm"
-              >
-                Update game
-              </Link>
-              <DeletePost id={id} />
+              {isAuthenticated && (
+                <>
+                  <Link
+                    to={`/update-game/${id}`}
+                    className="btn btn-warning btn-sm"
+                  >
+                    Edit game
+                  </Link>
+                  <DeletePost id={id} />
+                </>
+              )}
               {game.image && (
                 <img
                   className="img-fluid mb-3"
