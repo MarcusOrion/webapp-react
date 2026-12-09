@@ -14,8 +14,9 @@ export default function DeletePost({ id }) {
       method: "DELETE",
     });
     // Validazioni
-    // if (!response.ok) {
-    // }
+    if (!response.ok) {
+      throw new Error("Errore durante il recupero videogiochi");
+    }
     navigate("/vault");
     toast.success("Game deleted succesfully");
   }
