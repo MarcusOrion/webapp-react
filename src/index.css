@@ -86,3 +86,52 @@ h1 {
   font-weight: 500;
   box-shadow: 0 0 12px rgba(244, 166, 192, 0.25);
 }
+/* Il bottone ☰ del burger menu*/
+.burger-button {
+  background-color: #18171e;
+  color: #e6c3ce;
+  border: none;
+  border-radius: 12px;
+  padding: 6px 14px;
+  font-size: 1.5rem;
+}
+
+/* Tendina del burger menu*/
+.burger-menu {
+  position: absolute; /* "galleggia" senza spostare l'header */
+  top: 100%; /* subito sotto il bottone */
+  right: 0; /* allineata a destra */
+  min-width: 180px;
+  padding: 8px;
+  margin-top: 8px;
+  background-color: #18171e;
+  border-radius: 16px;
+  text-align: left;
+  z-index: 10; /* sta sopra al resto della pagina */
+}
+
+/* Le voci del menu */
+.burger-link {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #e6c3ce;
+  text-align: left;
+  text-decoration: none;
+}
+
+.burger-link:hover,
+.burger-link.active {
+  background-color: #29272e;
+  color: #ffa9c6;
+}
+.nav-pill-link.active {
+  background-color: #29272e;
+  color: #f4a6c0;
+}
+.header-side {
+  flex: 1;
+}

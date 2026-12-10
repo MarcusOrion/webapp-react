@@ -1,4 +1,5 @@
 import { Link, NavLink } from "react-router";
+import { useState } from "react";
 import logo from "../assets/logo.svg";
 import { useAuth0 } from "@auth0/auth0-react";
 
@@ -18,24 +19,29 @@ const navLinks = [
     path: "/vault",
     auth: false, // Visibile a tutti
   },
-  {
-    label: "New Game",
-    path: "/new-game",
-    auth: true, // Visibile solo a chi è loggato
-  },
+];
+const burgerLinks = [
   {
     label: "Login",
     path: "/luce-tenebra-1003-1506",
     auth: false,
   },
+  {
+    label: "New Game",
+    path: "/new-game",
+    auth: true, // Visibile solo a chi è loggato
+  },
 ];
 
 export default function AppHeader() {
+  // Booleano per capire se il menu burger è aperto o chiuso
+  const [isOpen, setIsOpen] = useState(false);
+  // Per autenticare il login dell'utente
   const { isAuthenticated, logout } = useAuth0();
   return (
     <header className="d-flex justify-content-between align-items-center px-4 py-2 mb-4 bg-header">
       {/* Logo */}
-      <div className="d-flex justify-content-between">
+      <div className="header-side">
         <Link
           to="/"
           className="d-flex align-items-center text-decoration-none text-white fs-3 fw-bold"
@@ -45,8 +51,7 @@ export default function AppHeader() {
         </Link>
       </div>
       {/* Menu di navigazione */}
-      <div>
-        {/* Per creare la pillola */}
+      <div className="d-flex align-items-center gap-3">
         <ul className="nav-pill d-flex align-items-center gap-2 list-unstyled mb-0 p-1">
           {navLinks.map(
             (item) =>
@@ -62,15 +67,42 @@ export default function AppHeader() {
                 </li>
               ),
           )}
-
-          {isAuthenticated && (
-            <li>
-              <button className="btn btn-dark btn-sm" onClick={logout}>
-                Logout
-              </button>
-            </li>
-          )}
         </ul>
+        ,{/* Tasto del login */}
+        <div className="header-side text-end position-relative">
+          <button
+            className="burger-button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Apri o chiudi il menu"
+          >
+            ☰
+          </button>
+          {isOpen && (
+            <ul className="burger-menu list-unstyled mb-0">
+              {burgerLinks.map(
+                (item) =>
+                  (!item.auth || isAuthenticated) && (
+                    <li key={item.path}>
+                      <NavLink
+                        className="burger-link"
+                        to={item.path}
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {item.label}
+                      </NavLink>
+                    </li>
+                  ),
+              )}
+              {isAuthenticated && (
+                <li>
+                  <button className="burger-link" onClick={() => logout}>
+                    Logout
+                  </button>
+                </li>
+              )}
+            </ul>
+          )}
+        </div>
       </div>
     </header>
   );
