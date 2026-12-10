@@ -23,6 +23,11 @@ const navLinks = [
     path: "/new-game",
     auth: true, // Visibile solo a chi è loggato
   },
+  {
+    label: "Login",
+    path: "/luce-tenebra-1003-1506",
+    auth: false,
+  },
 ];
 
 export default function AppHeader() {

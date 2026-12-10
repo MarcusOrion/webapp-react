@@ -19,9 +19,6 @@ export default function HomePage() {
         <Link to="/vault" className="fw-bold text-black text-center vault-btn">
           Esplora il vault
         </Link>
-        <Link to="/luce-tenebra-1003-1506" className="btn btn-dark btn-sm">
-          Login
-        </Link>
       </div>
     </>
   );
