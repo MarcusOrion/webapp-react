@@ -19,6 +19,9 @@ export default function HomePage() {
         <Link to="/vault" className="fw-bold text-black text-center vault-btn">
           Esplora il vault
         </Link>
+        <Link to="/about" className="fw-bold text-black text-center about-btn">
+          About me
+        </Link>
       </div>
     </>
   );
