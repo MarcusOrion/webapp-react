@@ -3,17 +3,23 @@ import { Link } from "react-router";
 import { useEffect } from "react";
 import { useState } from "react";
 import placeholder from "../assets/no-image.jpg";
+import Alert from "../ui/Alert";
 export default function VaultPage() {
   const [videogame, setVideogame] = useState([]);
+  const [error, setError] = useState("");
   // Fetch dei videogiochi nel vault
   useEffect(() => {
     async function fetchGames() {
-      const response = await fetch("http://localhost:3000/videogames");
-      if (!response.ok) {
-        throw new Error("Errore nel recupero dei videogiochi");
+      try {
+        const response = await fetch("http://localhost:3000/videogames");
+        if (!response.ok) {
+          throw new Error("Errore nel recupero dei videogiochi");
+        }
+        const data = await response.json();
+        setVideogame(data);
+      } catch (error) {
+        setError(error.message);
       }
-      const data = await response.json();
-      setVideogame(data);
     }
     fetchGames();
   }, []);
@@ -26,31 +32,37 @@ export default function VaultPage() {
         Lorem Ipsum eccetera eccetera
       </p>
 
+      {error && <Alert type="danger">{error}</Alert>}
+
       <div className="row row-cols-2 g-4 mb-5">
-        {videogame.map((game) => (
-          <div className="col" key={game.id}>
-            <div className="card h-100">
-              <img
-                className="card-img-top"
-                src={
-                  game.image
-                    ? "http://localhost:3000/" + game.image
-                    : placeholder
-                }
-                alt={game.title}
-              />
-              <div className="card-body">
-                <h3 className="h5">{game.title}</h3>
+        {
+          /* fare conditional rendering per gli errori */ videogame.map(
+            (game) => (
+              <div className="col" key={game.id}>
+                <div className="card h-100">
+                  <img
+                    className="card-img-top"
+                    src={
+                      game.image
+                        ? "http://localhost:3000/" + game.image
+                        : placeholder
+                    }
+                    alt={game.title}
+                  />
+                  <div className="card-body">
+                    <h3 className="h5">{game.title}</h3>
+                  </div>
+                  <div className="card-footer">
+                    <Link to={`/vault/${game.id}`}>
+                      Read more
+                      <ArrowRight size={16} />
+                    </Link>
+                  </div>
+                </div>
               </div>
-              <div className="card-footer">
-                <Link to={`/vault/${game.id}`}>
-                  Read more
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        ))}
+            ),
+          )
+        }
       </div>
     </section>
   );
