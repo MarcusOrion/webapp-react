@@ -46,14 +46,15 @@ export default function AppHeader() {
       </div>
       {/* Menu di navigazione */}
       <div>
-        <ul className="d-flex gap-3 list-unstyled mb-0 gap-2 align-items-center">
+        {/* Per creare la pillola */}
+        <ul className="nav-pill d-flex align-items-center gap-2 list-unstyled mb-0 p-1">
           {navLinks.map(
             (item) =>
               (!item.auth ||
                 isAuthenticated) /* conditional rendering se si è loggati o no */ && (
                 <li key={item.path}>
                   <NavLink
-                    className="text-white text-decoration-none"
+                    className="nav-pill-link text-white text-decoration-none"
                     to={item.path}
                   >
                     {item.label}

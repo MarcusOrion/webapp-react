@@ -64,3 +64,25 @@ h1 {
   background-color: rgba(26, 27, 33, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
+/* Contenitore a pillola */
+.nav-pill {
+  background-color: #1b1a21;
+  border-radius: 50px;
+}
+/* Ogni "bottone" dentro la pillola */
+.nav-pill-link {
+  display: block;
+  padding: 8px 20px;
+  border-radius: 50px;
+  color: #e8d5dc;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+/* Hover del mouse */
+.nav-pill-link:hover {
+  color: #f4a6c0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  box-shadow: 0 0 12px rgba(244, 166, 192, 0.25);
+}
