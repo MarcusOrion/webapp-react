@@ -15,14 +15,14 @@ export default function HomePage() {
           Qui devo inserire un testo che descrive il mio progetto
         </p>
       </section>
-      <div>
-        <button className="fw-bold vault-button text-white text-center">
+      <div className="d-flex justify-content-center">
+        <Link to="/vault" className="fw-bold text-black text-center vault-btn">
           Esplora il vault
-        </button>
+        </Link>
+        <Link to="/luce-tenebra-1003-1506" className="btn btn-dark btn-sm">
+          Login
+        </Link>
       </div>
-      <Link to="/luce-tenebra-1003-1506" className="btn btn-dark btn-sm">
-        Fai login
-      </Link>
     </>
   );
 }
