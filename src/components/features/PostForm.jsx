@@ -5,7 +5,7 @@ import { useNavigate } from "react-router";
 
 export default function PostForm({ updateId }) {
   const navigate = useNavigate();
-  const { isLoading, isAuthenticated } = useAuth0();
+  const { isLoading, isAuthenticated, getAccessTokenSilently } = useAuth0();
   const [fields, setFields] = useState({
     title: "",
     description: "",
@@ -61,9 +61,13 @@ export default function PostForm({ updateId }) {
       }
     }
     // Fetch
+    const token = await getAccessTokenSilently();
     const response = await fetch(callUrl, {
       method,
       body: formData,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     });
     const data = await response.json();
     if (!response.ok) {
