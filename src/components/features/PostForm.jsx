@@ -2,7 +2,7 @@ import { useAuth0 } from "@auth0/auth0-react";
 import { useEffect } from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
-
+import { toast } from "react-toastify";
 export default function PostForm({ updateId }) {
   const navigate = useNavigate();
   const { isLoading, isAuthenticated, getAccessTokenSilently } = useAuth0();
@@ -60,22 +60,30 @@ export default function PostForm({ updateId }) {
         formData.append(key, fields[key]);
       }
     }
-    // Fetch
-    const token = await getAccessTokenSilently();
-    const response = await fetch(callUrl, {
-      method,
-      body: formData,
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    const data = await response.json();
-    if (!response.ok) {
-      throw new Error(
-        data.error || data.message || `Errore ${response.status}`,
-      );
+    try {
+      // Fetch
+      const token = await getAccessTokenSilently();
+      const response = await fetch(callUrl, {
+        method,
+        body: formData,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        if (response.status === 404) {
+          throw new Error("Post not found");
+        } else if (response.status === 401) {
+          throw new Error("The request is unauthorized");
+        } else {
+          throw new Error("Operation not available. Please, try later");
+        }
+      }
+      navigate(`/vault/${data.id}`);
+    } catch (error) {
+      toast.error(error.message);
     }
-    navigate(`/vault/${data.id}`);
   }
   return (
     <form onSubmit={handleSubmit}>
