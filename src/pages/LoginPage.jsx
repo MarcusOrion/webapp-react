@@ -3,12 +3,12 @@ import { useEffect } from "react";
 import { toast } from "react-toastify";
 
 export default function LoginPage() {
-  const { loginWithRedirect, isAuthenticated } = useAuth0();
+  const { loginWithRedirect, isAuthenticated, user } = useAuth0();
   useEffect(() => {
     if (isAuthenticated) {
-      toast.success("You are currently logged in");
+      toast.success(`Hi ${user.nickname}! You are currently logged in`);
     }
-  }, [isAuthenticated]);
+  }, [loginWithRedirect, isAuthenticated, user]);
   return (
     <section className="container">
       <h1 className="text-center text-white text-bold text-uppercase fw-800 fs-1">
