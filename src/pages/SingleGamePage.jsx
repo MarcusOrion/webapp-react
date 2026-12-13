@@ -43,7 +43,7 @@ export default function SingleGamePage() {
           </h1>
           <div className="d-flex justify-content-between gap-3 align-items-center mb-2">
             {/* Badge che indica la categoria del gioco */}
-            <span className="badge text-bg-info text-uppercase fs-6 px-3 py-2">
+            <span className="badge text-bg-info text-uppercase fs-6 px-3 py-2 ms-1">
               {game.category.name}
             </span>
             {/* Tasti per eliminare o editare il gioco in questione */}

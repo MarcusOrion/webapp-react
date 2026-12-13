@@ -95,7 +95,7 @@ export default function AppHeader() {
               )}
               {isAuthenticated && (
                 <li>
-                  <button className="burger-link" onClick={() => logout}>
+                  <button className="burger-link" onClick={logout}>
                     Logout
                   </button>
                 </li>
