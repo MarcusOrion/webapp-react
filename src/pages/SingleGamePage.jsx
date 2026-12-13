@@ -37,21 +37,19 @@ export default function SingleGamePage() {
       {error !== "" && <Alert type="danger">{error}</Alert>}
       {game !== null && (
         <>
+          {/* Titolo videogioco */}
           <h1 className="text-center text-white text-bold text-uppercase fw-800 fs-1">
             {game.title}
           </h1>
-          <div>
-            <span className="badge text-bg-info text-uppercase">
+          <div className="d-flex justify-content-between gap-3 align-items-center mb-2">
+            {/* Badge che indica la categoria del gioco */}
+            <span className="badge text-bg-info text-uppercase fs-6 px-3 py-2">
               {game.category.name}
             </span>
-          </div>
-          <div className="card game-card">
-            <div className="card-body">
-              <div className="card-title h3 text-center text-white">
-                Sinossi & Dettagli
-              </div>
-              {isAuthenticated && (
-                <>
+            {/* Tasti per eliminare o editare il gioco in questione */}
+            {isAuthenticated && (
+              <>
+                <div className="d-flex gap-2">
                   <Link
                     to={`/update-game/${id}`}
                     className="btn btn-warning btn-sm"
@@ -59,8 +57,17 @@ export default function SingleGamePage() {
                     Edit game
                   </Link>
                   <DeletePost id={id} />
-                </>
-              )}
+                </div>
+              </>
+            )}
+          </div>
+          <div className="card game-card">
+            <div className="card-body">
+              {/* H1 'Sinossi e Dettagli' */}
+              <div className="card-title h3 text-center text-white">
+                Sinossi & Dettagli
+              </div>
+              {/* Immagine del gioco */}
               {game.image && (
                 <img
                   className="img-fluid mb-3"
@@ -68,6 +75,7 @@ export default function SingleGamePage() {
                   alt={game.title}
                 />
               )}
+              {/* Descrizione del gioco */}
               <div className="card-text">
                 <p className="text-center text-white fw-bold mt-4">
                   {game.description}

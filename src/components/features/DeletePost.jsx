@@ -38,6 +38,7 @@ export default function DeletePost({ id }) {
   }
 
   return (
+    // Tasto per l'eliminazione del gioco
     <form onSubmit={handleDelete}>
       <button className="btn btn-danger btn-sm">Delete Post</button>
     </form>
