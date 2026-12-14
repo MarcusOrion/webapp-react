@@ -26,11 +26,6 @@ const burgerLinks = [
     path: "/luce-tenebra-1003-1506",
     auth: false,
   },
-  {
-    label: "New Game",
-    path: "/new-game",
-    auth: true, // Visibile solo a chi è loggato
-  },
 ];
 
 export default function AppHeader() {
