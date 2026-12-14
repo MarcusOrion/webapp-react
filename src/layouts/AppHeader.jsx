@@ -34,7 +34,7 @@ export default function AppHeader() {
   // Per autenticare il login dell'utente
   const { isAuthenticated, logout } = useAuth0();
   return (
-    <header className="d-flex justify-content-between align-items-center px-4 py-2 mb-4 bg-header">
+    <header className="d-flex justify-content-between align-items-center position-relative px-4 py-2 mb-4 bg-header">
       {/* Logo */}
       <div className="header-side">
         <Link
