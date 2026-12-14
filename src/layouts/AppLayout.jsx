@@ -2,6 +2,7 @@ import { Outlet } from "react-router";
 import AppHeader from "./AppHeader";
 import AppFooter from "./AppFooter";
 import { ToastContainer } from "react-toastify/unstyled";
+import ChatWidget from "../components/ChatWidget";
 
 export default function AppLayout() {
   return (
@@ -12,6 +13,7 @@ export default function AppLayout() {
         <ToastContainer position="bottom-right" theme="dark" autoClose={4000} />
       </main>
       <AppFooter />
+      <ChatWidget />
     </div>
   );
 }
