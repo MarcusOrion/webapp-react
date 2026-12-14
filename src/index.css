@@ -60,6 +60,21 @@ h1 {
   color: 1px solid rgba(255, 255, 255, 0.12);
   font-weight: bold;
 }
+.redirect-btn {
+  /* Bottone nella pagina del Vault che porta alla pagina New Game */
+  background: linear-gradient(90deg, #ff2a85 0%, #ff7a3d 100%);
+  padding: 12px 28px;
+  margin-left: 3px;
+  text-decoration: none;
+  align-items: center;
+  border-radius: 5%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: 1px solid rgba(255, 255, 255, 0.12);
+  font-weight: bold;
+}
 .game-card {
   background-color: rgba(26, 27, 33, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.06);

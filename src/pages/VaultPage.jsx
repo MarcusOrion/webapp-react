@@ -36,34 +36,39 @@ export default function VaultPage() {
 
       <div className="row row-cols-2 g-4 mb-5">
         {
-          /* fare conditional rendering per gli errori */ videogame.map(
-            (game) => (
-              <div className="col" key={game.id}>
-                <div className="card h-100">
-                  <img
-                    className="card-img-top"
-                    src={
-                      game.image
-                        ? "http://localhost:3000/" + game.image
-                        : placeholder
-                    }
-                    alt={game.title}
-                  />
-                  <div className="card-body">
-                    <h3 className="h5">{game.title}</h3>
-                  </div>
-                  <div className="card-footer">
-                    <Link to={`/vault/${game.id}`}>
-                      Read more
-                      <ArrowRight size={16} />
-                    </Link>
-                  </div>
+          /* fare conditional rendering per gli errori */
+          videogame.map((game) => (
+            <div className="col" key={game.id}>
+              <div className="card h-100">
+                <img
+                  className="card-img-top"
+                  src={
+                    game.image
+                      ? "http://localhost:3000/" + game.image
+                      : placeholder
+                  }
+                  alt={game.title}
+                />
+                <div className="card-body">
+                  <h3 className="h5">{game.title}</h3>
+                </div>
+                <div className="card-footer">
+                  <Link to={`/vault/${game.id}`}>
+                    Read more
+                    <ArrowRight size={16} />
+                  </Link>
                 </div>
               </div>
-            ),
-          )
+            </div>
+          ))
         }
       </div>
+      <Link
+        to="/new-game"
+        className="fw-bold text-black text-center redirect-btn"
+      >
+        Aggiungi un gioco
+      </Link>
     </section>
   );
 }
