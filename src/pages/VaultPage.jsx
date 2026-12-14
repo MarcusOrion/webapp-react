@@ -4,9 +4,11 @@ import { useEffect } from "react";
 import { useState } from "react";
 import placeholder from "../assets/no-image.jpg";
 import Alert from "../ui/Alert";
+import { useAuth0 } from "@auth0/auth0-react";
 export default function VaultPage() {
   const [videogame, setVideogame] = useState([]);
   const [error, setError] = useState("");
+  const { isAuthenticated } = useAuth0();
   // Fetch dei videogiochi nel vault
   useEffect(() => {
     async function fetchGames() {
@@ -63,12 +65,16 @@ export default function VaultPage() {
           ))
         }
       </div>
-      <Link
-        to="/new-game"
-        className="fw-bold text-black text-center redirect-btn"
-      >
-        Aggiungi un gioco
-      </Link>
+      {isAuthenticated && (
+        <div className="d-flex justify-content-center mb-3">
+          <Link
+            to="/new-game"
+            className="fw-bold text-black text-center redirect-btn"
+          >
+            Aggiungi un gioco
+          </Link>
+        </div>
+      )}
     </section>
   );
 }
