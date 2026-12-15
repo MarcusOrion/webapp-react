@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "./ChatWidget.css";
 
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -69,7 +68,7 @@ export default function ChatWidget() {
               value={text}
               onChange={(event) => setText(event.target.value)}
             />
-            <button type="submit" disabled={isLoading}>
+            <button className="send-button" type="submit" disabled={isLoading}>
               {isLoading ? "..." : "Invia"}
             </button>
           </form>
