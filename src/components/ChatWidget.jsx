@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -7,6 +8,7 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState([
     { isBot: true, text: "Ciao! Come posso aiutarti?" },
   ]);
+  const navigate = useNavigate();
   async function handleSubmit(event) {
     event.preventDefault();
     if (text.trim() === "") return;
@@ -25,13 +27,26 @@ export default function ChatWidget() {
         body: JSON.stringify({ messages: newMessages }),
       });
       const data = await response.json();
-
-      if (response.ok) {
-        setMessages([...newMessages, { isBot: true, text: data.reply }]);
-      } else {
+      // Controlla che l'utente non voglia aggiungere un nuovo gioco al vault
+      if (response.ok && data.reply.trim() === "ADD_GAME") {
         setMessages([
           ...newMessages,
-          { isBot: true, text: "Ops, qualcosa è andato storto!" },
+          {
+            isBot: true,
+            text: "Per aggiungere un gioco ti porto alla pagina dedicata (serve il login).",
+          },
+        ]);
+        navigate("/new-game");
+        // Validazioni
+      } else if (response.ok) {
+        setMessages([...newMessages, { isBot: true, text: data.reply }]);
+      } else if (response.ok === 500) {
+        setMessages([
+          ...newMessages,
+          {
+            isBot: true,
+            text: "Ops, qualcosa è andato storto! Riprova più tardi.",
+          },
         ]);
       }
     } catch {
