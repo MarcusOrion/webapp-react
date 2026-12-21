@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,6 +9,7 @@ export default function ChatWidget() {
     { isBot: true, text: "Ciao! Come posso aiutarti?" },
   ]);
   const navigate = useNavigate();
+
   async function handleSubmit(event) {
     event.preventDefault();
     if (text.trim() === "") return;
@@ -27,16 +28,17 @@ export default function ChatWidget() {
         body: JSON.stringify({ messages: newMessages }),
       });
       const data = await response.json();
-      // Controlla che l'utente non voglia aggiungere un nuovo gioco al vault
-      if (response.ok && data.reply.trim() === "ADD_GAME") {
+      // Controlla che l'utente voglia aggiungere un nuovo gioco al vault
+      if (response.ok && data.reply.includes("AGGIUNGI_GIOCO")) {
         setMessages([
           ...newMessages,
           {
             isBot: true,
-            text: "Per aggiungere un gioco ti porto alla pagina dedicata (serve il login).",
+            text: "Per aggiungere un gioco devi prima accedere. Premi il pulsante qui sotto per andare al login.",
+            link: "/luce-tenebra-1003-1506",
           },
         ]);
-        navigate("/new-game");
+        navigate("/luce-tenebra-1003-1506");
         // Validazioni
       } else if (response.ok) {
         setMessages([...newMessages, { isBot: true, text: data.reply }]);
@@ -65,14 +67,21 @@ export default function ChatWidget() {
 
           <div className="chat-messages">
             {messages.map((message, index) => (
-              <p
+              <div
                 key={index}
                 className={
                   message.isBot ? "chat-message bot" : "chat-message user"
                 }
               >
                 {message.text}
-              </p>
+                {message.link && (
+                  <div className="mt-2">
+                    <Link to={message.link} className="btn btn-primary bt-sm">
+                      Vai al login
+                    </Link>
+                  </div>
+                )}
+              </div>
             ))}
           </div>
 

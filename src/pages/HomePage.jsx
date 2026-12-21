@@ -12,7 +12,9 @@ export default function HomePage() {
           personale ed evoluto
         </h1>
         <p className="text-center text-white fw-bold">
-          Qui devo inserire un testo che descrive il mio progetto
+          Ogni avventura merita di essere ricordata. Raccogli tutti i tuoi
+          videogiochi in un unico spazio e dai vita alla tua collezione
+          personale.
         </p>
       </section>
       <div className="d-flex justify-content-center">

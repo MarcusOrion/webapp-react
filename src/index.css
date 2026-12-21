@@ -30,6 +30,9 @@ h1 {
 
   -webkit-text-fill-color: transparent;
 }
+p {
+  color: rgba(255, 255, 255, 0.7);
+}
 .vault-btn {
   /* Bottone nella homepage che porta alla pagina del Vault */
   background: linear-gradient(90deg, #ff2a85 0%, #ff7a3d 100%);
