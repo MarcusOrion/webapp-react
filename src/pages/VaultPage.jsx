@@ -31,7 +31,8 @@ export default function VaultPage() {
         Questo è il tuo Vault di videogiochi
       </h1>
       <p className="text-center text-white fw-bold">
-        Lorem Ipsum eccetera eccetera
+        Esplora la tua collezione di videogiochi, scopri i dettagli di ogni
+        titolo e ripercorri tutte le avventure che hai vissuto.
       </p>
 
       {error && <Alert type="danger">{error}</Alert>}
