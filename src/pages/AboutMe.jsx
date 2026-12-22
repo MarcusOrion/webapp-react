@@ -37,6 +37,7 @@ function AboutMe() {
                   <Link
                     to="https://github.com/MarcusOrion"
                     className="btn btn-outline-light"
+                    target="_blank"
                   >
                     GitHub
                   </Link>
@@ -44,6 +45,7 @@ function AboutMe() {
                   <Link
                     to="https://www.linkedin.com/in/marco-manvati-228962315/"
                     className="btn btn-outline-light"
+                    target="_blank"
                   >
                     LinkedIn
                   </Link>
