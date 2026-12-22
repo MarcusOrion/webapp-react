@@ -252,3 +252,23 @@ p {
   flex: 1;
   min-width: 0;
 }
+/* Card Info About Me */
+.card {
+  background-color: #1c1c23 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 57, 138, 0.4) !important;
+  box-shadow: 0 10px 30px rgba(255, 57, 138, 0.08);
+}
+
+.card-title {
+  letter-spacing: -1px;
+}
+
+.badge {
+  font-weight: 500;
+}

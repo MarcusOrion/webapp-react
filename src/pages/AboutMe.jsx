@@ -10,7 +10,7 @@ function AboutMe() {
             {/* Immagine profilo */}
             <div className="col-md-3 text-center">
               <img
-                src="/images/profile.jpg"
+                src="src/assets/profile.jpg"
                 className="img-fluid rounded-4"
                 alt="Profile"
               />
