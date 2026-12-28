@@ -56,9 +56,8 @@ export default function VaultPage() {
                   <h3 className="h5">{game.title}</h3>
                 </div>
                 <div className="card-footer">
-                  <Link to={`/vault/${game.id}`}>
+                  <Link to={`/vault/${game.id}`} className="read-button">
                     Read more
-                    <ArrowRight size={16} />
                   </Link>
                 </div>
               </div>
