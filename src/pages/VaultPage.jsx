@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { useEffect } from "react";
 import { useState } from "react";
@@ -51,9 +50,15 @@ export default function VaultPage() {
                       : placeholder
                   }
                   alt={game.title}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: "center",
+                  }}
                 />
                 <div className="card-body">
-                  <h3 className="h5">{game.title}</h3>
+                  <h3 className="h5 text-white">{game.title}</h3>
                 </div>
                 <div className="card-footer">
                   <Link to={`/vault/${game.id}`} className="read-button">
